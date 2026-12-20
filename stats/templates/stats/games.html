@@ -1,0 +1,11 @@
+{% extends 'stats/base.html' %}
+{% block content %}
+<div class="between opening"><div>{% include 'stats/team.html' %}<h1>Матчи</h1></div>
+<div class="actions"><a class="plain" href="{% url 'export' %}?{{ query }}">Скачать CSV ↓</a>
+{% if user.is_authenticated %}<a class="button" href="{% url 'new_game' %}">+ Добавить матч</a>{% endif %}</div></div>
+{% include 'stats/filters.html' %}
+{% if count %}
+<section class="panel listing"><div class="between"><h2>Результаты · {{ count }}</h2><span class="hint">Наш счёт указан первым</span></div>
+{% include 'stats/rows.html' %}</section>
+{% else %}{% include 'stats/empty.html' %}{% endif %}
+{% endblock %}

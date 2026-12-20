@@ -1,0 +1,10 @@
+Результаты юнит-тестов Django-приложения «Темп»
+Команда: .venv\Scripts\python.exe manage.py test -v 2
+Дата: 20 декабря 2026, 14:11
+
+Ran 52 tests in 1.436s
+OK
+
+Новые юнит-тесты функций лежат в stats/test_unit.py.
+Они проверяют модели, формы, analytics.py, views.py и маршруты.
+Подробная расшифровка каждого теста: см. также pytest_trial/test_results.txt в папке Инф.

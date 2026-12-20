@@ -1,0 +1,17 @@
+{% extends 'stats/base.html' %}
+{% block content %}
+<div class="between opening"><div>{% include 'stats/team.html' %}<h1>Игроки</h1></div>
+{% if user.is_authenticated %}<a class="button" href="{% url 'new_player' %}">+ Добавить игрока</a>{% endif %}</div>
+{% include 'stats/filters.html' %}
+<section class="panel listing">
+<div class="between"><h2>Состав · {{ cards|length }}</h2><a href="{% url 'compare' %}?{{ query }}">Сравнить игроков →</a></div>
+<div class="scroll"><table>
+<thead><tr><th>Игрок</th><th>Игр</th><th>Очки</th><th>Подборы</th><th>Передачи</th><th>Точность</th>{% if user.is_authenticated %}<th></th>{% endif %}</tr></thead>
+<tbody>{% for c in cards %}<tr>
+<td><div class="person"><span class="jersey">{{ c.player.number }}</span><div><b>{{ c.player.name }}</b>
+<div class="hint">{{ c.player.get_role_display }}{% if not c.player.active %} · В архиве{% endif %}</div></div></div></td>
+<td>{{ c.games }}</td><td><b>{{ c.ppg|default_if_none:"—" }}</b></td><td>{{ c.rpg|default_if_none:"—" }}</td><td>{{ c.apg|default_if_none:"—" }}</td><td>{{ c.accuracy|default_if_none:"—" }}{% if c.attempts %}%{% endif %}</td>
+{% if user.is_authenticated %}<td><a href="{% url 'edit_player' c.player.pk %}">Изменить</a></td>{% endif %}
+</tr>{% empty %}<tr><td>Состав пока пуст.</td></tr>{% endfor %}</tbody></table></div>
+<p class="hint">Очки, подборы и передачи приведены в среднем за игру. Точность рассчитана по всем броскам с игры. Прочерк означает, что данных нет.</p></section>
+{% endblock %}

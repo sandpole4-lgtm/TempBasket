@@ -1,0 +1,5 @@
+<section class="panel blank">
+{% if month or venue %}<h2>По этим фильтрам матчей нет</h2><a href="{{ request.path }}">Показать все игры</a>
+{% elif not cards %}<h2>Начните с состава</h2><p>Добавьте хотя бы одного игрока, чтобы заполнить протокол.</p><a class="button" href="{% url 'new_player' %}">Добавить игрока</a>
+{% else %}<h2>Здесь появятся результаты</h2><p>Внесите первый сыгранный матч.</p>{% endif %}
+</section>

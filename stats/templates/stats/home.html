@@ -1,0 +1,41 @@
+{% extends 'stats/base.html' %}
+{% block content %}
+<div class="between opening">
+  <div>{% include 'stats/team.html' %}<h1>Обзор команды</h1></div>
+  {% include 'stats/filters.html' %}
+</div>
+{% if count %}
+<div class="kpis">
+  <div class="panel dark"><div class="label">Доля побед</div><strong>{{ rate }}<small>%</small></strong><div>Победы {{ wins }} · Поражения {{ losses }}</div></div>
+  <div class="panel"><div class="label">Очки за игру</div><strong>{{ scored }}</strong><div>Пропущено {{ allowed }}</div></div>
+  <div class="panel"><div class="label">Разница за игру</div><strong>{% if difference > 0 %}+{% endif %}{{ difference }}</strong><div>Свои минус пропущенные</div></div>
+  <div class="panel"><div class="label">Точность с игры</div><strong>{{ accuracy|default_if_none:"—" }}{% if attempts %}<small>%</small>{% endif %}</strong><div>{{ made }} из {{ attempts }} бросков</div></div>
+</div>
+<div class="columns">
+  <section class="panel">
+    <div class="between"><h2>Очки по матчам</h2><div class="legend"><span>Наши</span><span>Соперник</span></div></div>
+    <div class="plot">
+      {% for g in chart %}
+      <a class="barpair" href="{% url 'detail' g.pk %}" aria-label="{{ g.date }} · {{ g.opponent }} · {{ g.score }} : {{ g.against }}">
+        <i style="height:{{ g.height_us }}%"></i><i style="height:{{ g.height_them }}%"></i>
+        <span>{{ g.date|date:"d.m" }}</span><b>{{ g.opponent }} &nbsp; {{ g.score }} : {{ g.against }}</b>
+      </a>
+      {% endfor %}
+    </div>
+    <div class="hint">{% if count > 12 %}Последние 12 игр. {% endif %}Нажмите на столбец, чтобы открыть протокол.</div>
+  </section>
+  <section class="panel leaders">
+    <div class="between"><h2>Лидеры по очкам</h2><a href="{% url 'players' %}?{{ query }}">Все →</a></div>
+    {% for c in leaders %}<a class="leader" href="{% url 'compare' %}?{{ query }}&left={{ c.player.pk }}">
+      <span class="jersey">{{ c.player.number }}</span><div><b>{{ c.player.name }}</b><div class="hint">{{ c.player.get_role_display }}</div></div><strong>{{ c.ppg }}</strong>
+    </a>{% endfor %}
+    <div class="hint">В среднем за сыгранный матч</div>
+  </section>
+</div>
+<section class="panel listing"><div class="between"><h2>Последние матчи</h2><a href="{% url 'games' %}?{{ query }}">Все матчи →</a></div>
+{% include 'stats/rows.html' with games=games|slice:":4" %}
+</section>
+{% else %}{% include 'stats/empty.html' %}{% endif %}
+{% if user.is_authenticated %}<div class="actions"><a class="button" href="{% url 'new_game' %}">+ Добавить матч</a></div>{% endif %}
+{% endblock %}
+

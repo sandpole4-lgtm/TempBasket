@@ -1,0 +1,36 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Темп · {% firstof team.name "Баскетбольная статистика" %}</title>
+  <link rel="stylesheet" href="{% static 'stats/style.css' %}">
+  <link rel="icon" href="{% static 'stats/ball.svg' %}">
+  <script defer src="{% static 'stats/app.js' %}"></script>
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="brand" href="{% url 'home' %}"><img width="35" height="35" src="{% static 'stats/ball.svg' %}" alt="">ТЕМП</a>
+  {% with page=request.resolver_match.url_name %}
+  <nav>
+    <a class="{% if page == 'home' %}active{% endif %}" href="{% url 'home' %}{% if query %}?{{ query }}{% endif %}">Обзор</a>
+    <a class="{% if page == 'games' or page == 'detail' or page == 'new_game' or page == 'edit_game' %}active{% endif %}" href="{% url 'games' %}{% if query %}?{{ query }}{% endif %}">Матчи</a>
+    <a class="{% if page == 'players' or page == 'new_player' or page == 'edit_player' %}active{% endif %}" href="{% url 'players' %}{% if query %}?{{ query }}{% endif %}">Игроки</a>
+    <a class="{% if page == 'compare' %}active{% endif %}" href="{% url 'compare' %}{% if query %}?{{ query }}{% endif %}">Сравнение</a>
+  </nav>
+  {% endwith %}
+  <div class="auth">
+    {% if user.is_authenticated %}
+      <span class="username">{{ user.username }}</span>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="plain">Выйти</button></form>
+    {% else %}
+      <a href="{% url 'login' %}">Войти</a><a class="button" href="{% url 'register' %}">Своя команда</a>
+    {% endif %}
+  </div>
+</div></header>
+<main class="wrap">
+  {% for message in messages %}<p role="status" class="notice">{{ message }}</p>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="wrap">Темп &nbsp; / &nbsp; Баскетбольная статистика {% if not user.is_authenticated %} &nbsp; <span>Учебные данные вымышлены</span>{% endif %}</footer>
+</body></html>

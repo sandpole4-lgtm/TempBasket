@@ -1,0 +1,9 @@
+{% extends 'stats/base.html' %}
+{% block content %}
+<section class="panel narrow">
+<a href="{% url 'players' %}">← Игроки</a>
+<h1>{% if form.instance.pk %}Изменить игрока{% else %}Новый игрок{% endif %}</h1>
+<form method="post">{% csrf_token %}{{ form.non_field_errors }}{% include 'stats/fields.html' %}
+<p class="hint">Снимите отметку, чтобы убрать игрока в архив. Его прошлые матчи и номер сохранятся.</p>
+<button>Сохранить</button></form></section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% for g in games %}
+<a class="result" href="{% url 'detail' g.pk %}">
+  <time>{{ g.date|date:"d.m.Y" }}</time>
+  <b>{{ g.opponent }}</b>
+  <span class="place">{{ g.get_venue_display }}</span>
+  <strong>{{ g.score }} : {{ g.against }}</strong>
+  {% if g.won %}<span class="win">Победа</span>{% else %}<span class="loss">Поражение</span>{% endif %}<span>→</span>
+</a>
+{% endfor %}

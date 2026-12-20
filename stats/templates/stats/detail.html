@@ -1,0 +1,13 @@
+{% extends 'stats/base.html' %}
+{% block content %}
+<a class="back" href="{% url 'games' %}">← Матчи</a>
+<div class="between opening"><div><div class="eyebrow">{{ game.date|date:"d E Y" }} &nbsp; / &nbsp; {{ game.get_venue_display }}</div><h1>Протокол матча</h1></div>
+{% if user.is_authenticated %}<div class="actions">
+<a class="plain" href="{% url 'edit_game' game.pk %}">Изменить</a>
+<form action="{% url 'delete_game' game.pk %}" method="post" id="delete">{% csrf_token %}<button class="danger">Удалить</button></form></div>{% endif %}</div>
+<div class="panel score"><b>{{ team.name }}</b><strong>{{ game.score }} : {{ game.against }}</strong><b>{{ game.opponent }}</b></div>
+<section class="panel listing"><div class="between"><h2>Вклад игроков</h2><span>Точность с игры &nbsp; <b>{{ totals.accuracy|default_if_none:"—" }}{% if totals.attempts %}%{% endif %}</b></span></div>
+<div class="scroll"><table><thead><tr><th>Игрок</th><th>2 оч.</th><th>3 оч.</th><th>Броски</th><th>Штрафные</th><th>Подборы</th><th>Передачи</th><th>Очки</th></tr></thead>
+<tbody>{% for line in rows %}<tr><td>{{ line.player }}</td><td>{{ line.twos }}</td><td>{{ line.threes }}</td><td>{{ line.shots }}</td><td>{{ line.free }}</td><td>{{ line.rebounds }}</td><td>{{ line.assists }}</td><td><b>{{ line.points }}</b></td></tr>{% endfor %}</tbody></table></div>
+<p class="hint">В столбцах «2 оч.», «3 оч.» и «Штрафные» указаны попадания. «Броски» учитывают все попытки с игры без штрафных.</p></section>
+{% endblock %}

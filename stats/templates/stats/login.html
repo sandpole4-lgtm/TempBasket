@@ -1,0 +1,9 @@
+{% extends 'stats/base.html' %}
+{% block content %}
+<section class="panel narrow">
+  <h1>Вход в команду</h1>
+  <form method="post">{% csrf_token %}{{ form.non_field_errors }}{% include 'stats/fields.html' %}
+  <input type="hidden" name="next" value="{{ next }}"><button>Войти</button></form>
+  <p>Впервые здесь? <a href="{% url 'register' %}">Создать команду</a></p>
+</section>
+{% endblock %}

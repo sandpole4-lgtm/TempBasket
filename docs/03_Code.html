@@ -1,0 +1,67 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>Разбор кода для защиты</title><style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;color:#1c2b43;font:11.8pt/1.39 'Segoe UI',Arial;background:#eef2f6;-webkit-print-color-adjust:exact}
+section{width:210mm;height:296.8mm;margin:20px auto;background:white;position:relative;padding:16mm 18mm 19mm;page-break-after:always}
+section:last-of-type{page-break-after:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;color:#556780;font-size:10pt}
+header{margin-bottom:6mm;font-weight:600;letter-spacing:.35px}
+header b{font-style:italic;letter-spacing:-.4px;color:#c43f13;font-size:14pt;font-weight:900}
+footer{position:absolute;bottom:11mm;left:18mm;right:18mm;border-top:1px solid #d5dce5;padding-top:3mm}
+h1,h2,h3{line-height:1.16;color:#15233b;letter-spacing:-.5px}
+h1{font-size:23pt;margin:0 0 5mm}
+h2{font-size:15pt;margin:4.7mm 0 2.25mm}
+p{margin:0 0 3mm}
+a{color:#145484}
+table{width:100%;border-collapse:collapse;font-size:10.3pt;line-height:1.29;margin:3mm 0 4mm}
+th,td{text-align:left;padding:1.8mm 2.25mm;border:1px solid #d9e0e8;vertical-align:top;overflow-wrap:anywhere}
+th{background:#20324c;color:white;font-weight:600}
+tr:nth-child(odd) td{background:#f4f7fb}
+section:nth-of-type(5):has(.routes) td{padding:1.35mm 2mm} section:is(:nth-of-type(5),:nth-of-type(7)) table{font-size:10pt} section:is(:nth-of-type(5),:nth-of-type(7)) td{padding:1.27mm 2mm} section:is(:nth-of-type(6),:nth-of-type(10)) svg{width:93%;margin:auto} section:has(.routes) main p,section:has(.routes) main table{line-height:1.26} section:nth-of-type(3):has(h2:nth-last-child(2)):not(:has(table,figure,pre)) h2{margin:3mm 0 1.6mm}section:nth-of-type(3):not(:has(table,figure)) p{line-height:1.33} section:nth-of-type(4):has(pre) p{margin-bottom:2mm} section:has(pre) pre{padding:3mm 3.5mm;margin:2.5mm 0} td:first-child{font-weight:600}
+small,figcaption{display:block;color:#52617a;font-size:10.5pt;margin:2.5mm 0 4mm}
+strong{color:#ae3a15}
+figure{margin:4mm auto;max-width:100%}
+img,svg{width:100%;display:block}
+img{border:1px solid #dce1e8}
+code,pre{font:10.65pt/1.42 Consolas,monospace}
+pre{white-space:pre-wrap;padding:3.5mm 4mm;border-left:3px solid #ea6834;background:#f1f5fa;margin:3mm 0;overflow-wrap:anywhere}
+code{font-weight:bold}
+.lead{font-size:14pt;color:#40546e;line-height:1.4;margin-bottom:6mm}
+.cover h1{font-size:38pt;letter-spacing:-1.6px;margin:12mm 0 5mm}
+.cover .lead{font-size:17pt}
+.cover .meta{margin-top:9mm;font-size:13pt}
+.cover small{font-size:12pt}
+nav{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px;background:#14243b;color:white;position:sticky;top:0;z-index:10;font-size:14px}
+button{color:#14243b;cursor:pointer;background:white;border:0;border-radius:4px;padding:7px 12px}
+[contenteditable=true]:focus{outline:2px solid #ef8051}
+@media print{body{background:white}section{margin:0}nav{display:none}}
+</style><body><nav>Нажмите на текст, чтобы изменить его. После правок проверьте границы страниц.
+    <button onclick="saveCopy()">Скачать HTML</button><button onclick="window.print()">Печать / PDF</button></nav>
+    <script>function saveCopy(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+document.documentElement.outerHTML],{type:'text/html;charset=utf-8'}));a.download='Temp-edited.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}</script><section class=""><header><b>ТЕМП</b><span>Разбор кода для защиты</span></header><main contenteditable="true" spellcheck="false"><h1>1. С каких файлов начать</h1><p class="lead">Откройте папку TempBasket в редакторе. Сначала проследите один запрос от страницы «Матчи» до числа на экране.</p><table><colgroup><col style="width:36%"><col style="width:64%"></colgroup><tr><th>Файл</th><th>За что отвечает</th></tr><tr><td>manage.py</td><td>Стандартная точка входа для команд Django. Например, test запускает тесты.</td></tr><tr><td>config/settings.py</td><td>Язык, часовой пояс, база db.sqlite3 и список приложений.</td></tr><tr><td>config/urls.py и stats/urls.py</td><td>Первый передаёт адреса приложению stats. Второй выбирает функцию для конкретного пути.</td></tr><tr><td>stats/models.py</td><td>Описывает, какие объекты сохраняются. Начните со свойства points класса Line.</td></tr><tr><td>stats/forms.py</td><td>Проверяет данные формы. Здесь есть запрет на будущую дату и лишние попадания.</td></tr><tr><td>stats/views.py</td><td>Получает запрос, выбирает данные и возвращает ответ.</td></tr><tr><td>stats/analytics.py</td><td>Выполняет арифметику. Этот файл удобно показывать на защите.</td></tr><tr><td>stats/templates/stats/</td><td>Шаблоны HTML. Общая навигация находится в base.html.</td></tr><tr><td>stats/static/stats/</td><td>style.css отвечает за оформление, app.js обновляет счёт при вводе.</td></tr><tr><td>stats/demo.py и stats/tests.py</td><td>Учебные данные и проверка поведения проекта.</td></tr></table><h2>Разберите одну строку маршрута</h2><pre>path(&quot;games/&lt;int:pk&gt;/&quot;, views.detail, name=&quot;detail&quot;),</pre><p>Адрес /games/12/ подходит под этот шаблон. Django передаёт число 12 в параметр pk функции detail. Имя detail позволяет ссылаться на маршрут из шаблона, не повторяя адрес вручную.</p><pre>game = get_object_or_404(team.games, pk=pk)</pre><p>Читается так. Найти матч с указанным ключом среди игр текущей команды. Если его нет, вернуть страницу 404. При другом порядке создания данных у того же матча может быть другой номер. Пользуйтесь ссылкой в списке.</p></main><footer><span>Баскетбольная аналитика на Django</span><span>1 / 5</span></footer></section><section class=""><header><b>ТЕМП</b><span>Разбор кода для защиты</span></header><main contenteditable="true" spellcheck="false"><h1>2. Что хранится в базе</h1><p class="lead">Модель — класс Python, описывающий записи одного вида. Экземпляр класса соответствует отдельной записи.</p><h2>Четыре предметные модели</h2><p>В stats/models.py найдите Team, Player, Game и Line. Встроенный User уже есть в Django. OneToOneField связывает одного владельца с одной командой. ForeignKey позволяет нескольким игрокам ссылаться на одну команду.</p><pre>game = models.ForeignKey(Game, on_delete=models.CASCADE,
+                         related_name=&quot;lines&quot;)</pre><p>Это поле класса Line. Выражение row.game даёт матч одной строки. Обратная запись game.lines.all() даёт все строки этой игры. Параметр CASCADE означает, что при удалении матча исчезнут связанные с ним строки. Карточка игрока сохранится.</p><h2>Как посчитать очки без дополнительного столбца</h2><pre>@property
+def points(self):
+    return 2 * self.twos + 3 * self.threes + self.free</pre><p>Код находится в конце stats/models.py. self обозначает текущую строку игрока. Декоратор @property позволяет обращаться к вычисляемому значению как к полю. В Python пишем row.points без скобок.</p><pre>row = Line(twos=2, threes=1, shots=5, free=2)
+print(row.points)   # 9
+row.free = 3
+print(row.points)   # 10</pre><p>Проверить пример можно после запуска команды python manage.py shell в окружении проекта. Сначала выполните <code>from stats.models import Line</code>. Объект не сохранится, пока вы не вызовете save().</p><h2>Для чего нужна миграция</h2><p>Миграция 0001_initial.py описывает создание таблиц и ограничений. Команда makemigrations подготавливает такие изменения по моделям. Команда migrate применяет их к базе. При обычном запуске первая миграция уже есть в комплекте.</p></main><footer><span>Баскетбольная аналитика на Django</span><span>2 / 5</span></footer></section><section class=""><header><b>ТЕМП</b><span>Разбор кода для защиты</span></header><main contenteditable="true" spellcheck="false"><h1>3. Как сохраняется матч</h1><p class="lead">Откройте stats/views.py и найдите edit_game. Эта функция обслуживает и новую игру, и редактирование старой.</p><h2>Шаг 1. GET показывает форму, POST передаёт данные</h2><pre>post = request.POST if request.method == &quot;POST&quot; else None
+form = GameForm(post, instance=game)
+forms = line_forms(team, game, post)</pre><p>Первая форма относится ко всему матчу. Вторая переменная содержит пары «игрок и форма его строки». Префикс p7-twos означает попадания игрока с ключом 7. Его номер на майке может отличаться.</p><h2>Шаг 2. Сервер проверяет данные</h2><pre>if data[&quot;twos&quot;] + data[&quot;threes&quot;] &gt; data[&quot;shots&quot;]:
+    raise forms.ValidationError(&quot;Попаданий больше, чем бросков с игры.&quot;)</pre><p>Сокращённый фрагмент LineForm.clean из stats/forms.py. Вызов is_valid() запускает проверки. После успешной проверки из cleaned_data получают числа и отметку об участии. Пустые числовые поля превращаются в нули.</p><p>В edit_game выражение values.pop("played") извлекает отметку и убирает её из словаря. Если отметка есть, Line(player=player, **values) получает оставшиеся значения как именованные аргументы конструктора.</p><h2>Шаг 3. Заголовок и строки записываются вместе</h2><pre>with transaction.atomic():
+    game = form.save()
+    game.lines.all().delete()
+    for row in rows:
+        row.game = game
+        row.save()</pre><p>Для новой игры удалять пока нечего. При исправлении прежние строки заменяются полным комплектом. Блок atomic нужен для отката, если хотя бы один save() завершится ошибкой. Поведение проверяет test_rollback.</p><small>Файл app.js повторяет формулу только для предварительного просмотра. При сохранении сервер заново считает очки, поэтому результат не зависит от числа, показанного браузером.</small></main><footer><span>Баскетбольная аналитика на Django</span><span>3 / 5</span></footer></section><section class=""><header><b>ТЕМП</b><span>Разбор кода для защиты</span></header><main contenteditable="true" spellcheck="false"><h1>4. Как работает аналитика</h1><h2>Шаг 1. Получить выборку</h2><pre>games = team.games.prefetch_related(&quot;lines&quot;)
+games = games.filter(venue=venue)</pre><p>В stats/views.py функция overview выбирает игры только текущей команды. Вторая строка применяется, если выбрана площадка H или A. prefetch_related заранее получает связанные строки для всех отобранных матчей.</p><h2>Шаг 2. Сложить числа</h2><pre>game.score = sum(row.points for row in lines)
+game.won = game.score &gt; game.against
+wins = sum(game.won for game in games)</pre><p>Здесь объединены фрагменты scoreboard и report из stats/analytics.py. Сначала складываем очки участников. Сравнение возвращает True при победе. В сумме True даёт 1, False даёт 0. Поэтому за серию победа, поражение, победа получится 2.</p><pre>def average(total, count):
+    return round(total / count, 1) if count else None</pre><p>Вызов average(100 * wins, len(games)) даёт процент побед с одной цифрой после запятой. При отсутствии игр функция возвращает None. Значение None шаблон может показать как прочерк.</p><h2>Шаг 3. Передать результат шаблону</h2><pre>data = report(list(games), team.players.all())
+return render(request, f&quot;stats/{page}.html&quot;, data)</pre><p>В overview между этими строками добавляются фильтры и данные для нужной страницы. report возвращает словарь. Его ключ wins доступен в шаблоне как {{ wins }}. Цикл {% for g in chart %} повторяет разметку по числу игр на графике.</p><h2>Проверка понимания</h2><p>Найдите в report выражение games[:12]. Оно ограничивает число матчей на графике. Число побед считается по полному отфильтрованному списку. Если для эксперимента заменить 12 на 5, на графике останутся пять последних игр. Для согласованности измените подпись в home.html и перезапустите сервер.</p></main><footer><span>Баскетбольная аналитика на Django</span><span>4 / 5</span></footer></section><section class=""><header><b>ТЕМП</b><span>Разбор кода для защиты</span></header><main contenteditable="true" spellcheck="false"><h1>5. Самостоятельная тренировка</h1><p class="lead">Упражнения можно выполнить на копии проекта. Для защиты достаточно уметь объяснить, что поменяется до запуска программы.</p><h2>Посмотреть реальные объекты</h2><p>После первого запуска откройте PowerShell в папке с manage.py и выполните команду ниже. Активация окружения не нужна.</p><pre>.\.venv\Scripts\python.exe manage.py shell</pre><p>В открывшейся консоли Python введите по одной строке. Здесь все операции только читают данные.</p><pre>from stats.models import Team
+team = Team.objects.get(owner=None)
+team.name
+team.games.count()
+game = team.games.first()
+game.opponent
+sum(row.points for row in game.lines.all())
+game.against
+exit()</pre><p>Ожидайте «БК Север», 12 матчей и «Шторм». Сортировка в Game.Meta ставит более поздние игры первыми. Последние два числа — 96 и 82.</p><h2>Проверить формулу тестом</h2><pre>.\.venv\Scripts\python.exe manage.py test stats.tests.CalculationTests</pre><p>Эта команда запускает четыре теста арифметики. Откройте test_points. Выражение assertEqual сравнивает вычисленные 9 очков с ожидаемыми 9. Если изменить только ожидаемое число в копии теста, тест завершится ошибкой. Верните 9 и повторите проверку.</p><h2>Добавить вывод общего числа очков</h2><p>Функция summarize уже возвращает ключ points. В шаблоне players.html можно добавить заголовок <code>&lt;th&gt;Всего&lt;/th&gt;</code> после «Игр» и ячейку <code>&lt;td&gt;{{ c.points }}&lt;/td&gt;</code> после ячейки c.games. У Орлова появится 196. Изменения модели и миграция для этого не нужны.</p></main><footer><span>Баскетбольная аналитика на Django</span><span>5 / 5</span></footer></section></body></html>

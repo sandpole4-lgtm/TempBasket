@@ -1,0 +1,14 @@
+<form class="filters" method="get">
+  <select name="month" aria-label="Месяц">
+    <option value="">Все месяцы</option>
+    {% for key,d in months.items %}<option value="{{ key }}" {% if month == key %}selected{% endif %}>{{ d|date:"F Y" }}</option>{% endfor %}
+  </select>
+  <select name="venue" aria-label="Площадка">
+    <option value="">Все площадки</option>
+    <option value="H" {% if venue == "H" %}selected{% endif %}>Дома</option>
+    <option value="A" {% if venue == "A" %}selected{% endif %}>На выезде</option>
+  </select>
+  {% if left %}<input type="hidden" name="left" value="{{ left.player.pk }}"><input type="hidden" name="right" value="{{ right.player.pk }}">{% endif %}
+  <button class="plain">Применить</button>
+  {% if venue or month %}<a class="reset" href="{{ request.path }}">Сбросить</a>{% endif %}
+</form>

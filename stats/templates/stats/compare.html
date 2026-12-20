@@ -1,0 +1,18 @@
+{% extends 'stats/base.html' %}
+{% block content %}
+<div class="between opening"><div>{% include 'stats/team.html' %}<h1>Сравнение игроков</h1></div>{% include 'stats/filters.html' %}</div>
+<section class="panel versus">
+{% if left %}
+<form class="pair" method="get">
+  <input type="hidden" name="month" value="{{ month }}"><input type="hidden" name="venue" value="{{ venue }}">
+  <select name="left" aria-label="Первый игрок">{% for c in cards %}<option value="{{ c.player.pk }}" {% if c == left %}selected{% endif %}>{{ c.player }}</option>{% endfor %}</select>
+  <button>Сравнить</button>
+  <select name="right" aria-label="Второй игрок">{% for c in cards %}<option value="{{ c.player.pk }}" {% if c == right %}selected{% endif %}>{{ c.player }}</option>{% endfor %}</select>
+</form>
+<div class="between names"><h2>{{ left.player.name }}</h2><h2>{{ right.player.name }}</h2></div>
+{% for label,a,b,wa,wb in pairs %}
+<div class="metric"><strong>{{ a|default_if_none:"—" }}</strong><div><i style="width:{{ wa }}%"></i></div><span>{{ label }}</span><div><i style="width:{{ wb }}%"></i></div><strong>{{ b|default_if_none:"—" }}</strong></div>
+{% endfor %}
+<p class="hint">В каждой строке самая длинная полоса соответствует большему значению пары. Прочерк означает, что данных нет.</p>
+{% else %}<h2>Нужны два игрока</h2><a href="{% url 'players' %}">Перейти к составу →</a>{% endif %}</section>
+{% endblock %}

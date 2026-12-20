@@ -1,0 +1,9 @@
+{% extends 'stats/base.html' %}
+{% block content %}
+<section class="panel narrow">
+  <h1>Своя команда</h1><p>Создайте личный состав или начните с копии учебных данных. Все изменения останутся в вашем аккаунте.</p>
+  <form method="post">{% csrf_token %}{{ form.non_field_errors }}{% include 'stats/fields.html' %}
+  <button>Создать команду</button></form>
+  <p>Уже есть аккаунт? <a href="{% url 'login' %}">Войти</a></p>
+</section>
+{% endblock %}

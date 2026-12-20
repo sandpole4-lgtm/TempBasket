@@ -1,0 +1,60 @@
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+Found 24 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: auth, contenttypes, sessions, stats
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying sessions.0001_initial... OK
+test_compare_two_distinct_players (stats.tests.DemoTests.test_compare_two_distinct_players) ... ok
+test_dashboard (stats.tests.DemoTests.test_dashboard) ... ok
+test_filtered_export (stats.tests.DemoTests.test_filtered_export) ... ok
+test_guest_cannot_change (stats.tests.DemoTests.test_guest_cannot_change) ... ok
+test_registration_with_sample_and_login (stats.tests.DemoTests.test_registration_with_sample_and_login) ... ok
+test_seed_twice (stats.tests.DemoTests.test_seed_twice) ... ok
+test_archive (stats.tests.ProtocolTests.test_archive) ... ok
+test_create_edit_delete (stats.tests.ProtocolTests.test_create_edit_delete) ... ok
+test_csrf (stats.tests.ProtocolTests.test_csrf) ... ok
+test_csv_quotes_formula (stats.tests.ProtocolTests.test_csv_quotes_formula) ... ok
+test_database_duplicate_line (stats.tests.ProtocolTests.test_database_duplicate_line) ... ok
+test_duplicate_game (stats.tests.ProtocolTests.test_duplicate_game) ... ok
+test_empty_team (stats.tests.ProtocolTests.test_empty_team) ... ok
+test_future (stats.tests.ProtocolTests.test_future) ... ok
+test_inconsistent_shots (stats.tests.ProtocolTests.test_inconsistent_shots) ... ok
+test_missing_participation (stats.tests.ProtocolTests.test_missing_participation) ... ok
+test_number_including_archive (stats.tests.ProtocolTests.test_number_including_archive) ... ok
+test_private_data (stats.tests.ProtocolTests.test_private_data) ... ok
+test_rollback (stats.tests.ProtocolTests.test_rollback) ... ok
+test_tie (stats.tests.ProtocolTests.test_tie) ... ok
+test_no_attempts (stats.tests.CalculationTests.test_no_attempts) ... ok
+test_points (stats.tests.CalculationTests.test_points) ... ok
+test_weighted_accuracy (stats.tests.CalculationTests.test_weighted_accuracy) ... ok
+test_zero_is_an_appearance (stats.tests.CalculationTests.test_zero_is_an_appearance) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 1.355s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+  Applying stats.0001_initial... OK
+System check identified no issues (0 silenced).
+Пример создан.
+Пример уже существует.

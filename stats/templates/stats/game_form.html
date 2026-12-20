@@ -1,0 +1,26 @@
+{% extends 'stats/base.html' %}
+{% block content %}
+<a class="back" href="{% url 'games' %}">← Матчи</a>
+<div class="between opening"><div>{% include 'stats/team.html' %}<h1>{% if game.pk %}Изменить матч{% else %}Новый матч{% endif %}</h1></div></div>
+{% if forms %}
+<form method="post" id="protocol">{% csrf_token %}
+  {{ form.non_field_errors }}
+  <div class="panel gamefields">{% include 'stats/fields.html' %}</div>
+  <section class="panel listing"><h2>Статистика игроков</h2>
+  <p>Отметьте, кто выходил на площадку. Введите попадания за 2 и 3 очка, общее число бросков с игры, забитые штрафные, подборы и передачи.</p>
+  <div class="scroll"><table><thead><tr><th>Играл</th><th>Игрок</th><th>2 оч.</th><th>3 оч.</th><th>Броски</th><th>Штрафные</th><th>Подборы</th><th>Передачи</th><th>Очки</th></tr></thead>
+  <tbody>
+  {% for player,line in forms %}
+    <tr class="line"><td>{{ line.played }}</td><td><label for="{{ line.played.id_for_label }}">{{ player }}</label></td>
+    {% for field in line %}{% if field.name != "played" %}<td><label><span class="sr">{{ player.name }} · {{ field.label }}</span>{{ field }}</label>{{ field.errors }}</td>{% endif %}{% endfor %}
+    <td><b class="pts">0</b></td></tr>
+    {% if line.non_field_errors %}<tr><td colspan="9">{{ line.non_field_errors }}</td></tr>{% endif %}
+  {% endfor %}
+  </tbody></table></div>
+  <div class="between submit"><div>Очки команды &nbsp; <strong id="sum" aria-live="polite">0</strong></div><button>Сохранить протокол</button></div>
+  </section>
+</form>
+{% else %}
+<div class="panel blank"><h2>В активном составе нет игроков</h2><p>Добавьте игрока или верните его из архива.</p><a class="button" href="{% url 'players' %}">К составу</a></div>
+{% endif %}
+{% endblock %}
